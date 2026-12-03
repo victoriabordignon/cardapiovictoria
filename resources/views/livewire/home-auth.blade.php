@@ -13,7 +13,7 @@
     <form class="auth-form" wire:submit.prevent="authenticate">
         @if ($mode === 'register')
             <label class="form-field">
-                Seu nome
+                Nome do restaurante ou responsável
                 <input type="text" wire:model="name" autocomplete="name" placeholder="Como podemos te chamar?" @error('name') class="is-invalid" @enderror>
                 @error('name') <span class="field-error">{{ $message }}</span> @enderror
             </label>
@@ -22,7 +22,12 @@
         <label class="form-field">
             E-mail
             <input type="email" wire:model="email" autocomplete="email" placeholder="voce@exemplo.com" @error('email') class="is-invalid" @enderror>
-            @error('email') <span class="field-error">{{ $message }}</span> @enderror
+            @error('email')
+                <span class="field-error">{{ $message }}</span>
+                @if ($mode === 'login')
+                    <button class="auth-register-link" type="button" wire:click="setMode('register')">Criar uma conta agora</button>
+                @endif
+            @enderror
         </label>
 
         <label class="form-field">
@@ -35,6 +40,7 @@
             <label class="form-field">
                 Confirme sua senha
                 <input type="password" wire:model="password_confirmation" autocomplete="new-password" placeholder="Digite a senha novamente">
+                @error('password_confirmation') <span class="field-error">{{ $message }}</span> @enderror
             </label>
         @else
             <label class="remember-row"><input type="checkbox" wire:model="remember"> Manter conectado</label>
